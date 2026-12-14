@@ -4,7 +4,7 @@
 #include "RzGhidraDecompiler.h"
 #include "../src/rz_ghidra.h"
 
-#include <Cutter.h>
+#include <core/sessions/Session.h>
 
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -16,11 +16,11 @@ RzGhidraDecompiler::RzGhidraDecompiler(QObject *parent)
 	task = nullptr;
 }
 
-void RzGhidraDecompiler::decompileAt(RVA addr)
+void RzGhidraDecompiler::decompileAt(Session *session, RVA addr)
 {
 	if(task)
 		return;
-	task = new RizinFunctionTask([addr](RzCore *core) {
+	task = new RizinFunctionTask(session, [addr](RzCore *core) {
 		return rz_ghidra_decompile_annotated_code(core, addr);
 	});
 	connect(task, &RizinFunctionTask::finished, this, [this]() {

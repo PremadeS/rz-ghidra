@@ -14,7 +14,7 @@ class RzGhidraDecompiler: public Decompiler
 
 	public:
 		RzGhidraDecompiler(QObject *parent = nullptr);
-		void decompileAt(RVA addr) override;
+		void decompileAt(Session *session, RVA addr) override;
 		bool isRunning() override				{ return task != nullptr; }
 };
 

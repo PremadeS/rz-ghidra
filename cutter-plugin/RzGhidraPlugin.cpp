@@ -4,6 +4,8 @@
 #include "RzGhidraDecompiler.h"
 #include "RzGhidraPlugin.h"
 
+#include <CutterApplication.h>
+
 void RzGhidraPlugin::setupPlugin()
 {
 }
@@ -14,5 +16,5 @@ void RzGhidraPlugin::setupInterface(MainWindow *)
 
 void RzGhidraPlugin::registerDecompilers()
 {
-	Core()->registerDecompiler(new RzGhidraDecompiler(Core()));
+	static_cast<CutterApplication *>(qApp)->registerDecompiler(new RzGhidraDecompiler(qApp));
 }
